@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Kommo Totalizador de Produtos",
+  "version": "3.0",
+  "description": "Soma automática de produtos, correção de preços, botão de lançamento e Geração de pedidos em pdf para o Kommo.",
+  "icons": {
+    "16": "icone.png",
+    "48": "icone.png",
+    "128": "icone.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.kommo.com/*",
+        "*://*.amocrm.com/*"
+      ],
+      "js": ["jspdf.umd.min.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["logo.png"],
+      "matches": [
+        "*://*.kommo.com/*",
+        "*://*.amocrm.com/*"
+      ]
+    }
+  ]
+}
